@@ -1,0 +1,20 @@
+{
+  "name": "Learn C++ Conan",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd",
+      ],
+      "settings": {
+        // Prevent CMake Tools from auto-configuring before 'conan install' has run.
+        // Always run 'conan install' first — it generates the toolchain file that CMake needs.
+        "cmake.configureOnOpen": false,
+        "clangd.path": "/usr/bin/clangd"
+      }
+    }
+  }
+}
